@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Contenido para Negocios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo-icon">🐾</div>
+  <h1>Generador de Contenido</h1>
+  <span class="header-badge">IA · Marketing</span>
+</header>
+
+<div class="container">
+
+  <!-- PASO 1: DATOS DEL NEGOCIO -->
+  <div class="card">
+    <p class="card-title">
+      Datos del negocio
+      <span class="badge">Paso 1</span>
+    </p>
+
+    <div class="api-notice">
+      ⚠️ <span>Necesitas una <strong>API Key de Anthropic</strong> para usar este generador.
+      Obtén la tuya en <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></span>
+    </div>
+
+    <div class="field" style="margin-bottom:1rem">
+      <label for="apiKey">API Key de Anthropic</label>
+      <input type="password" id="apiKey" placeholder="sk-ant-..." />
+    </div>
+
+    <hr>
+
+    <div class="row2" style="margin-bottom:1rem">
+      <div class="field">
+        <label for="bizName">Nombre del negocio</label>
+        <input type="text" id="bizName" placeholder="Ej: Café La Quinta" />
+      </div>
+      <div class="field">
+        <label for="bizIndustry">Industria / sector</label>
+        <input type="text" id="bizIndustry" placeholder="Ej: restaurante, moda, veterinaria..." />
+      </div>
+    </div>
+
+    <div class="field" style="margin-bottom:1rem">
+      <label for="bizProduct">Producto o servicio a promover</label>
+      <textarea id="bizProduct" placeholder="Ej: Nuevo concentrado húmedo para perritos con cuidado especial..."></textarea>
+    </div>
+
+    <div class="field">
+      <label for="bizGoal">Objetivo del contenido</label>
+      <select id="bizGoal">
+        <option value="">Selecciona un objetivo...</option>
+        <option value="Vender / conversión">Vender / conversión</option>
+        <option value="Dar a conocer la marca">Dar a conocer la marca</option>
+        <option value="Generar interacción">Generar interacción</option>
+        <option value="Fidelizar clientes">Fidelizar clientes</option>
+        <option value="Informar / educar">Informar / educar</option>
+        <option value="Promover un evento">Promover un evento</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- PASO 2: TIPO DE CONTENIDO -->
+  <div class="card">
+    <p class="card-title">
+      Tipo de contenido
+      <span class="badge">Paso 2 · elige varios</span>
+    </p>
+    <div class="types-grid" id="typesGrid">
+
+      <button class="type-btn active" data-type="Post de Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        Post Instagram
+      </button>
+
+      <button class="type-btn" data-type="Script para TikTok">
+        <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        Script TikTok
+      </button>
+
+      <button class="type-btn" data-type="Anuncio publicitario">
+        <svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+        Anuncio
+      </button>
+
+      <button class="type-btn" data-type="Caption atractivo">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
+        Caption
+      </button>
+
+      <button class="type-btn" data-type="Email de marketing">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Email
+      </button>
+
+      <button class="type-btn" data-type="Mensaje de WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/></svg>
+        WhatsApp
+      </button>
+
+      <button class="type-btn" data-type="Guion para Story o Reels">
+        <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 22v-4h6v4M3 15h18"/></svg>
+        Story / Reels
+      </button>
+
+      <button class="type-btn" data-type="Bio de perfil (máx 150 caracteres)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        Bio de perfil
+      </button>
+
+      <button class="type-btn" data-type="3 variaciones de llamada a acción">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Llamada a acción
+      </button>
+
+      <button class="type-btn" data-type="Pack de 20 hashtags relevantes">
+        <svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3l-2 18M16 3l-2 18"/></svg>
+        Hashtags
+      </button>
+
+    </div>
+  </div>
+
+  <!-- PASO 3: TONO -->
+  <div class="card">
+    <p class="card-title">
+      Tono de comunicación
+      <span class="badge">Paso 3</span>
+    </p>
+    <div class="tone-row">
+      <button class="tone-chip active" onclick="setTone(this)">Profesional</button>
+      <button class="tone-chip" onclick="setTone(this)">Cercano y cálido</button>
+      <button class="tone-chip" onclick="setTone(this)">Divertido</button>
+      <button class="tone-chip" onclick="setTone(this)">Inspirador</button>
+      <button class="tone-chip" onclick="setTone(this)">Urgente / Oferta</button>
+      <button class="tone-chip" onclick="setTone(this)">Minimalista</button>
+    </div>
+  </div>
+
+  <!-- BOTÓN -->
+  <button class="gen-btn" id="genBtn" onclick="generateContent()">
+    ✨ Generar contenido con IA
+  </button>
+
+  <!-- RESULTADOS -->
+  <div id="outputSection"></div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
